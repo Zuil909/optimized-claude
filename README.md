@@ -24,6 +24,18 @@ That enables — in **every future chat** — the operating-doctrine skill, the 
 
 **No plugin?** Paste `plugins/optimized-claude/CLAUDE.md` into your first message, or copy it to `~/.claude/CLAUDE.md` for always-on rules. `setup.ps1` (repo root) is a standalone Windows tool installer.
 
+## On by default (no action needed)
+Once installed, **every new chat** starts optimized automatically:
+- A **`SessionStart` hook** injects the operating rules (concision, token discipline, right-tool & subagent selection, verify-don't-claim, repo hygiene) into the session — so Claude behaves optimally without you invoking anything.
+- A **`PreToolUse` guard** blocks committing secrets and destructive commands (needs Node installed; dormant without it).
+- **First run:** if the optional tools aren't set up yet, Claude is prompted to run `/optimized-claude:setup` (idempotent) to add the verified MCP servers and always-on plugins.
+
+The `/commands` and the doctrine skill are available on top of this.
+
+## Turn it off
+- **Soft (keep it installed):** set env `OPTIMIZED_CLAUDE_DISABLE=1` — the session-start injection and guard are skipped.
+- **Disable:** `/plugin disable optimized-claude@optimized-claude` (re-enable with `/plugin enable`).
+
 ## What's inside
 ```
 .claude-plugin/marketplace.json      # marketplace manifest (the one-line add)

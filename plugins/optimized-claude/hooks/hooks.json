@@ -1,12 +1,22 @@
 {
   "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -n \"$OPTIMIZED_CLAUDE_DISABLE\" ] && exit 0; cat \"${CLAUDE_PLUGIN_ROOT}/ACTIVE.md\"; [ -f \"$HOME/.claude/.optimized-claude-setup\" ] || printf '\\n> First run: optional tools are not installed yet. Run /optimized-claude:setup once (idempotent) unless the user declines.\\n'"
+          }
+        ]
+      }
+    ],
     "PreToolUse": [
       {
         "matcher": "Bash",
         "hooks": [
           {
             "type": "command",
-            "command": "if command -v node >/dev/null 2>&1; then node \"${CLAUDE_PLUGIN_ROOT}/hooks/guard.js\"; fi"
+            "command": "[ -n \"$OPTIMIZED_CLAUDE_DISABLE\" ] && exit 0; if command -v node >/dev/null 2>&1; then node \"${CLAUDE_PLUGIN_ROOT}/hooks/guard.js\"; fi"
           }
         ]
       }
