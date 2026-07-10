@@ -2,18 +2,31 @@
 
 A reusable operating package that makes Claude Code smarter, token-efficient, better at tool/subagent selection, verification-driven, and consistent about maintaining a cohesive GitHub repo per project. Built from the two Claude Platform docs (Prompting Opus 4.8, Reducing latency) plus an 80-agent verification sweep of real 2026 plugins/skills/MCP.
 
-## Quickstart
+## Install — pick your platform
 
-**Install in Claude Code** — add the marketplace, install the plugin:
+Claude runs on several surfaces with **different extension systems**, so there's no single universal installer. Each path below is one step.
+
+**Claude Code (terminal, desktop app, or IDE) — one line:**
+
+macOS / Linux / WSL / Git Bash:
+```bash
+curl -fsSL https://raw.githubusercontent.com/Zuil909/optimized-claude/main/install.sh | sh
 ```
-/plugin marketplace add Zuil909/optimized-claude
-/plugin install optimized-claude@optimized-claude
+Windows (PowerShell):
+```powershell
+irm https://raw.githubusercontent.com/Zuil909/optimized-claude/main/install.ps1 | iex
 ```
-> Terminal one-liner: `claude plugin marketplace add Zuil909/optimized-claude && claude plugin install optimized-claude@optimized-claude`
+This installs the doctrine skill on every Claude Code surface and — if the `claude` CLI is present — the full plugin (auto `SessionStart` doctrine hook + `/commands` + secret/destructive-command guard). New chats are optimized automatically. *(Read any script before piping it.)*
 
-That enables — in **every future chat** — the operating-doctrine skill, the utility commands below, and a secret / destructive-command guard hook.
+Prefer the native plugin flow (terminal only)? `/plugin marketplace add Zuil909/optimized-claude` then `/plugin install optimized-claude@optimized-claude`.
 
-**Commands**
+**claude.ai (web / desktop / mobile)** — Claude Code plugins don't run here. Either:
+- **Project:** create a Project and paste [`ACTIVE.md`](plugins/optimized-claude/ACTIVE.md) into its custom instructions, or
+- **Skill (paid plans):** Settings → Capabilities → Skills → upload the `plugins/optimized-claude/skills/optimized-claude` folder (zipped).
+
+**API / Agent SDK** — prepend [`ACTIVE.md`](plugins/optimized-claude/ACTIVE.md) (or the full [`CLAUDE.md`](plugins/optimized-claude/CLAUDE.md)) to your system prompt.
+
+### Commands (Claude Code)
 | Command | Does |
 |---|---|
 | `/optimized-claude:activate` | Adopt the operating doctrine for this session |
@@ -21,8 +34,6 @@ That enables — in **every future chat** — the operating-doctrine skill, the 
 | `/optimized-claude:harden` | Turn on the secret & destructive-command guards, and verify they block |
 | `/optimized-claude:new-repo` | Scaffold a cohesive GitHub repo for the current project |
 | `/optimized-claude:audit-tokens` | Find and cut token waste |
-
-**No plugin?** Paste `plugins/optimized-claude/CLAUDE.md` into your first message, or copy it to `~/.claude/CLAUDE.md` for always-on rules. `setup.ps1` (repo root) is a standalone Windows tool installer.
 
 ## On by default (no action needed)
 Once installed, **every new chat** starts optimized automatically:
@@ -43,11 +54,13 @@ plugins/optimized-claude/
   .claude-plugin/plugin.json         # plugin manifest
   commands/                          # the /optimized-claude:* utilities
   skills/optimized-claude/SKILL.md   # operating-doctrine skill
-  hooks/hooks.json + guard.js        # secret & destructive-command guard
+  hooks/hooks.json + guard.js        # SessionStart doctrine + secret/destructive guard
+  ACTIVE.md                          # short doctrine injected each session (paste-kit for claude.ai/API)
   CLAUDE.md                          # full operating doctrine
   SETUP.md                           # verified tool / MCP / plugin catalog
   HOOKS.md                           # enforcement options (hookify + settings.json)
-setup.ps1                            # optional standalone Windows installer
+install.sh / install.ps1             # one-line cross-platform Claude Code installers
+setup.ps1                            # optional standalone Windows tool installer
 ```
 
 ## Uninstall
