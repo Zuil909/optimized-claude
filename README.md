@@ -2,6 +2,8 @@
 
 A reusable operating package that makes Claude Code smarter, token-efficient, better at tool/subagent selection, verification-driven, and consistent about maintaining a cohesive GitHub repo per project. Built from the two Claude Platform docs (Prompting Opus 4.8, Reducing latency) plus an 80-agent verification sweep of real 2026 plugins/skills/MCP.
 
+**[Benchmarks →](BENCHMARKS.md)** &nbsp;·&nbsp; ~29% fewer tokens at identical correctness across a 24-task, independently-graded A/B evaluation.
+
 ## Install — pick your platform
 
 Claude runs on several surfaces with **different extension systems**, so there's no single universal installer. Each path below is one step.
