@@ -1,0 +1,15 @@
+{
+  "name": "optimized-claude",
+  "owner": {
+    "name": "Zuil909",
+    "url": "https://github.com/Zuil909"
+  },
+  "plugins": [
+    {
+      "name": "optimized-claude",
+      "source": "./plugins/optimized-claude",
+      "description": "Operating doctrine + one-time setup catalog + enforcement hooks + utility commands to make Claude Code smarter, token-efficient, and consistent about GitHub repo upkeep.",
+      "category": "productivity"
+    }
+  ]
+}

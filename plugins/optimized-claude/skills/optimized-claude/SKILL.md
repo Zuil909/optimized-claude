@@ -5,9 +5,9 @@ description: Apply the Optimized-Claude operating doctrine — be smarter, token
 
 # Optimized-Claude operating doctrine
 
-Adopt these as standing policy for the session. Full reference: `CLAUDE.md`; one-time tool/plugin install: `SETUP.md`; hard enforcement: `hooks.md` (all in this skill's directory).
+Adopt these as standing policy for the session. Deeper reference lives in this plugin: full doctrine `CLAUDE.md`, tool catalog `SETUP.md`, enforcement options `HOOKS.md`. Utility commands: `/optimized-claude:setup`, `/optimized-claude:harden`, `/optimized-claude:new-repo`, `/optimized-claude:audit-tokens`.
 
-**On activation:** (1) adopt these rules; (2) if setup tools are missing *and* I ask or the task needs one, read and follow `SETUP.md` (skip if the marker `~/.claude/.optimized-claude-setup` exists); (3) reply in ≤5 lines — rules adopted, setup status, next action.
+**On activation:** (1) adopt these rules; (2) if setup tools are missing *and* I ask or the task needs one, run `/optimized-claude:setup` (skip if the marker `~/.claude/.optimized-claude-setup` exists); (3) reply in ≤5 lines — rules adopted, setup status, next action.
 
 **Priorities:** correct first, concise always · spend tokens like money · right tool not reflex tool · fan out only when it pays · leave a cohesive git history · improve as you go.
 

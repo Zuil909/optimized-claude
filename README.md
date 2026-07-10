@@ -4,34 +4,42 @@ A reusable operating package that makes Claude Code smarter, token-efficient, be
 
 ## Quickstart
 
-**1. Install the skill (one line)** — copies the doctrine into `~/.claude/skills/` so it's available in every Claude Code chat.
-
-macOS / Linux / Git Bash:
-```bash
-git clone --depth 1 https://github.com/Zuil909/optimized-claude /tmp/oc && mkdir -p ~/.claude/skills && cp -r /tmp/oc/skills/optimized-claude ~/.claude/skills/ && rm -rf /tmp/oc
+**Install in Claude Code** — add the marketplace, install the plugin:
 ```
-Windows (PowerShell):
-```powershell
-git clone --depth 1 https://github.com/Zuil909/optimized-claude "$env:TEMP\oc"; New-Item -ItemType Directory -Force "$env:USERPROFILE\.claude\skills" | Out-Null; Copy-Item -Recurse -Force "$env:TEMP\oc\skills\optimized-claude" "$env:USERPROFILE\.claude\skills"; Remove-Item -Recurse -Force "$env:TEMP\oc"
+/plugin marketplace add Zuil909/optimized-claude
+/plugin install optimized-claude@optimized-claude
 ```
+> Terminal one-liner: `claude plugin marketplace add Zuil909/optimized-claude && claude plugin install optimized-claude@optimized-claude`
 
-**2. Use it** — in Claude Code, say *"follow the optimized-claude doctrine"* (it also auto-triggers at the start of engineering work).
+That enables — in **every future chat** — the operating-doctrine skill, the utility commands below, and a secret / destructive-command guard hook.
 
-**3. Install the tools (once, optional but recommended)** — set `CONTEXT7_API_KEY` / `GITHUB_PAT` env vars if you have them, then run `powershell -ExecutionPolicy Bypass -File .\setup.ps1` (Windows) or follow `SETUP.md`. A marker `~/.claude/.optimized-claude-setup` is written so future sessions skip setup.
+**Commands**
+| Command | Does |
+|---|---|
+| `/optimized-claude:activate` | Adopt the operating doctrine for this session |
+| `/optimized-claude:setup` | Install the verified tools / MCP / plugins (once per machine) |
+| `/optimized-claude:harden` | Turn on the secret & destructive-command guards, and verify they block |
+| `/optimized-claude:new-repo` | Scaffold a cohesive GitHub repo for the current project |
+| `/optimized-claude:audit-tokens` | Find and cut token waste |
 
-> No install needed at all? Paste `CLAUDE.md` into your first message, or copy it to `~/.claude/CLAUDE.md` for always-on rules.
+**No plugin?** Paste `plugins/optimized-claude/CLAUDE.md` into your first message, or copy it to `~/.claude/CLAUDE.md` for always-on rules. `setup.ps1` (repo root) is a standalone Windows tool installer.
 
 ## What's inside
-- **`CLAUDE.md`** — lean operating doctrine (the always-on rules)
-- **`SETUP.md`** + **`setup.ps1`** — one-time verified tool/plugin/MCP install catalog + verification ladder
-- **`hooks.md`** + **`guard.js`** — hard enforcement (secret & destructive-command guards)
-- **`skills/optimized-claude/SKILL.md`** — the doctrine as an on-demand skill
-
-## Enforcement (optional but recommended)
-Turn the doctrine's promises into guarantees: install `hookify` and add the markdown rules in `hooks.md` (Option A), or wire `guard.js` via `settings.json` (Option B). Test that a guard actually blocks once before trusting it.
+```
+.claude-plugin/marketplace.json      # marketplace manifest (the one-line add)
+plugins/optimized-claude/
+  .claude-plugin/plugin.json         # plugin manifest
+  commands/                          # the /optimized-claude:* utilities
+  skills/optimized-claude/SKILL.md   # operating-doctrine skill
+  hooks/hooks.json + guard.js        # secret & destructive-command guard
+  CLAUDE.md                          # full operating doctrine
+  SETUP.md                           # verified tool / MCP / plugin catalog
+  HOOKS.md                           # enforcement options (hookify + settings.json)
+setup.ps1                            # optional standalone Windows installer
+```
 
 ## Uninstall
-Delete `~/.claude/skills/optimized-claude/`, remove any `hooks` block you added from `settings.json`, and (optionally) `~/.claude/.optimized-claude-setup`. MCP/plugins: `claude mcp remove <name>` / `claude plugin uninstall <slug>@<marketplace>`.
+`/plugin uninstall optimized-claude@optimized-claude`, then `/plugin marketplace remove optimized-claude`. Optional: delete `~/.claude/.optimized-claude-setup`; undo tools with `claude mcp remove <name>` / `claude plugin uninstall <slug>@<marketplace>`.
 
 ## Contributing
 Issues and PRs welcome — especially new verified plugins/skills, corrected install slugs, and hook templates for other shells/OSes. Please keep entries **verified** (link the source) and note the date.

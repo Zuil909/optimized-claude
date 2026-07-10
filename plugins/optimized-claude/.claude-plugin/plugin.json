@@ -1,0 +1,9 @@
+{
+  "name": "optimized-claude",
+  "description": "Make Claude Code smarter, token-efficient, better at tool/subagent selection, and consistent about GitHub repo upkeep. Ships an operating-doctrine skill, utility slash commands, and a secret/destructive-command guard hook.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Zuil909",
+    "url": "https://github.com/Zuil909"
+  }
+}
