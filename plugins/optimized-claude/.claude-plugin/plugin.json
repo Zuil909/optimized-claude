@@ -1,7 +1,7 @@
 {
   "name": "optimized-claude",
-  "description": "Make Claude Code smarter, token-efficient, better at tool/subagent selection, and consistent about GitHub repo upkeep. On by default: a SessionStart hook applies the operating doctrine in every chat, plus a secret/destructive-command guard, an on-demand skill, and utility commands. Deactivate anytime.",
-  "version": "1.1.0",
+  "description": "Make Claude Code smarter, token-efficient, better at tool/subagent selection, and consistent about GitHub repo upkeep. On by default: a SessionStart hook applies the operating doctrine in every chat and shows a '⚡ Optimized-Claude active' indicator, plus a secret/destructive-command guard, an on-demand skill, and utility commands. Deactivate anytime.",
+  "version": "1.2.0",
   "author": {
     "name": "Zuil909",
     "url": "https://github.com/Zuil909"
