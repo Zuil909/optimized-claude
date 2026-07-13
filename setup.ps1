@@ -18,7 +18,12 @@ $summary = @()
 # --- 0. Prerequisites -------------------------------------------------------
 Step "Checking prerequisites"
 if (-not (Have git))  { Warn "git not found - install Git for Windows, then re-run."; $summary += "MISSING: git" }
-if (-not (Have node)) { Warn "node not found - install Node.js (for npx), then re-run."; $summary += "MISSING: node" }
+if (-not (Have node)) {
+    Step "Installing Node.js LTS (winget) - required for MCP servers and the guard"
+    if (Have winget) { winget install -e --id OpenJS.NodeJS.LTS }
+    else { Warn "winget missing; install Node.js manually: https://nodejs.org" }
+    if (-not (Have node)) { $summary += "TODO(you): Node installed but not on PATH yet - FULLY RESTART Claude Code, then re-run setup" }
+}
 if (-not (Have claude)) { Warn "claude CLI not found - install/update Claude Code, then re-run."; $summary += "MISSING: claude CLI" }
 
 if (-not (Have gh)) {

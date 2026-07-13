@@ -5,7 +5,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "[ -n \"$OPTIMIZED_CLAUDE_DISABLE\" ] && exit 0; cat \"${CLAUDE_PLUGIN_ROOT}/ACTIVE.md\"; [ -f \"$HOME/.claude/.optimized-claude-setup\" ] || printf '\\n> First run: optional tools are not installed yet. Run /optimized-claude:setup once (idempotent) unless the user declines.\\n'"
+            "command": "[ -n \"$OPTIMIZED_CLAUDE_DISABLE\" ] && exit 0; cat \"${CLAUDE_PLUGIN_ROOT}/ACTIVE.md\"; [ -f \"$HOME/.claude/.optimized-claude-setup\" ] || printf '\\n> First run: optional tools are not installed yet. Run /optimized-claude:setup once (idempotent) unless the user declines.\\n'; command -v node >/dev/null 2>&1 || printf '\\n> WARNING: Node is not on PATH, so the secret/destructive-command guard is INERT. Install Node and FULLY restart Claude Code (not just /reload-plugins) to enable it.\\n'"
           }
         ]
       }

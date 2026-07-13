@@ -6,6 +6,10 @@
 ## Why
 The doctrine asks Claude to never leak secrets, keep `main` releasable, and commit at milestones. Prompts can't *guarantee* that. Hooks can — the harness blocks or nudges regardless of model drift.
 
+## The built-in guard (already shipped, v1.3)
+Installing the plugin already wires `guard.js` as a `PreToolUse` hook. Per shell-segment it **blocks**: staging/committing a real `.env`, pasted secret key material, `git push --force` (allows `--force-with-lease`), and catastrophic `rm -rf` of root/home/wildcard targets. It **allows** routine recoverable work (`git reset --hard`, `git clean`, `git branch -D`, `rm -rf ./x` and deep absolute paths) and mere mentions inside `echo`/`grep`.
+Two requirements: the plugin must be enabled, and **Node must be on the harness PATH**. If Node was just installed, the running session can't see it — **fully quit and reopen Claude Code** (not just `/reload-plugins`); until then the guard silently no-ops (the `SessionStart` hook prints a warning when this is the case). You only need Options A/B below if you want extra rules or to wire the guard somewhere else.
+
 ## Option A (recommended): hookify — rules in plain markdown, no code
 Install `hookify@claude-plugins-official`, then add rules like these (it compiles them into real hooks; cross-platform):
 
