@@ -1,5 +1,11 @@
 # Optimized-Claude
 
+> **One-step install — then it's automatic forever.**
+> Claude Code (macOS/Linux/WSL): `curl -fsSL https://raw.githubusercontent.com/Zuil909/optimized-claude/main/install.sh | sh`
+> Windows: `irm https://raw.githubusercontent.com/Zuil909/optimized-claude/main/install.ps1 | iex`
+> In the Claude Code terminal you can instead run: `/plugin marketplace add Zuil909/optimized-claude` then `/plugin install optimized-claude@optimized-claude`.
+> After this one step, every new chat is optimized on its own — no config, keys, or setup.
+
 A reusable operating package that makes Claude Code smarter, token-efficient, better at tool/subagent selection, verification-driven, and consistent about maintaining a cohesive GitHub repo per project. Built from the two Claude Platform docs (Prompting Opus 4.8, Reducing latency) plus an 80-agent verification sweep of real 2026 plugins/skills/MCP.
 
 **[Benchmarks →](BENCHMARKS.md)** &nbsp;·&nbsp; ~29% fewer tokens at identical correctness across a 24-task, independently-graded A/B evaluation.
