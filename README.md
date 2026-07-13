@@ -37,13 +37,14 @@ Prefer the native plugin flow (terminal only)? `/plugin marketplace add Zuil909/
 | `/optimized-claude:new-repo` | Scaffold a cohesive GitHub repo for the current project |
 | `/optimized-claude:audit-tokens` | Find and cut token waste |
 
-## On by default (no action needed)
-Once installed, **every new chat** starts optimized automatically:
-- A **`SessionStart` hook** injects the operating rules (concision, token discipline, right-tool & subagent selection, verify-don't-claim, repo hygiene) into the session — so Claude behaves optimally without you invoking anything, and Claude opens its first reply with a **`⚡ Optimized-Claude active`** indicator so you can see it's on.
-- A **`PreToolUse` guard** blocks staging a real `.env`, pasted key material, `git push --force`, and catastrophic `rm -rf` (root/home/wildcard) — while allowing routine `git reset --hard`/`clean` and mere mentions. **Requires Node on PATH; after installing Node, fully restart Claude Code** — the session prints a warning while the guard is inert.
-- **First run:** if the optional tools aren't set up yet, Claude is prompted to run `/optimized-claude:setup` (idempotent) to add the verified MCP servers and always-on plugins.
+## On by default — zero config, no dependencies
+Install once, and **every new chat is optimized automatically** with nothing else to do:
+- A **`SessionStart` hook** injects the operating rules (concision, token discipline, right-tool & subagent selection, verify-don't-claim, repo hygiene) and opens Claude's first reply with a **`⚡ Optimized-Claude active`** indicator. No Node, no keys, no setup.
 
-The `/commands` and the doctrine skill are available on top of this.
+That's the whole default experience. Everything below is **optional** — reach for it only if you want it:
+- **`/optimized-claude:harden`** — turns on a `PreToolUse` guard (blocks staging a real `.env`, secret key material, `git push --force`, and catastrophic `rm -rf`; allows routine git). Needs Node; the command installs it and guides the one restart.
+- **`/optimized-claude:setup`** — adds verified MCP servers + always-on plugins (needs Node / API keys).
+- The guard is wired but stays a silent no-op until Node is present, so it never nags.
 
 ## Turn it off
 - **Soft (keep it installed):** set env `OPTIMIZED_CLAUDE_DISABLE=1` — the session-start injection and guard are skipped.
